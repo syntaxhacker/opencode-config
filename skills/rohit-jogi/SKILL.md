@@ -122,6 +122,12 @@ Chrome extension for email tracking (Redis, Python) and full-stack supply chain 
 - Senior Software Engineer
 - Engineering Manager
 
+## Job Preferences
+
+- **Current CTC**: 18 LPA
+- **Expected CTC**: 25 LPA
+- **Notice Period**: Immediate
+
 ## Personal Attributes
 
 1. Quick Learner — constantly exploring new tech (AI, ML, frontend frameworks)
