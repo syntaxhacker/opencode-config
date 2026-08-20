@@ -5,3 +5,13 @@ bun.lock
 .env
 .env.local
 bin/
+skills/hyperframes
+skills/hyperframes-animation
+skills/hyperframes-cli
+skills/hyperframes-core
+skills/hyperframes-creative
+skills/hyperframes-keyframes
+skills/hyperframes-registry
+skills/media-use
+skills/product-launch-video
+skills/website-to-hyperframes

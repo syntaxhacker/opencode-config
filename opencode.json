@@ -1,12 +1,17 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugin": ["@warp-dot-dev/opencode-warp", "ecc-universal"],
+  "plugin": [
+    "@warp-dot-dev/opencode-warp",
+    "ecc-universal"
+  ],
   "formatter": false,
   "provider": {
     "mimo": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "MiMo Token Plan",
-      "env": ["MIMO_API_KEY"],
+      "env": [
+        "MIMO_API_KEY"
+      ],
       "options": {
         "baseURL": "https://token-plan-sgp.xiaomimimo.com/v1"
       },
@@ -18,8 +23,12 @@
             "output": 131072
           },
           "modalities": {
-            "input": ["text"],
-            "output": ["text"]
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
           }
         },
         "mimo-v2.5": {
@@ -29,8 +38,13 @@
             "output": 131072
           },
           "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
           }
         }
       }
@@ -60,9 +74,12 @@
     "chrome-devtools": {
       "type": "local",
       "command": [
-        "npx",
+        "/home/mysyntax/.nvm/versions/node/v22.23.2/bin/npx",
+        "-y",
         "chrome-devtools-mcp@latest",
-        "--autoConnect"
+        "--autoConnect",
+        "--user-data-dir",
+        "/home/mysyntax/.config/google-chrome"
       ],
       "enabled": true,
       "timeout": 10000
