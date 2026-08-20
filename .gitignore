@@ -15,3 +15,16 @@ skills/hyperframes-registry
 skills/media-use
 skills/product-launch-video
 skills/website-to-hyperframes
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+# Secrets / credentials
+.gmail_app_password
+# Operational PII logs
+*.csv
+# OS
+.DS_Store
+Thumbs.db

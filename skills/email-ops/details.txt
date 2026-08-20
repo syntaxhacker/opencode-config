@@ -1,0 +1,19 @@
+# Personal Details (env-like) — Rohit Jogi
+
+## Contact signature (correct, from resume)
+```
+Best regards,
+Rohit Jogi
++91-8179948668
+jrohit072@gmail.com
+github.com/syntaxhacker
+linkedin.com/in/rohitjogi
+```
+
+## Resume path
+- me_2025/public/rohit_jogi_resume.pdf
+
+## Credentials file location
+- ~/.config/opencode/.env (gitignored, chmod 600)
+  - Keys: GMAIL_EMAIL, GMAIL_APP_PASSWORD
+  - Generate app password: https://myaccount.google.com/apppasswords (requires 2-Step Verification ON)
