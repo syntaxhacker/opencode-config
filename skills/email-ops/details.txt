@@ -6,9 +6,16 @@ Best regards,
 Rohit Jogi
 +91-8179948668
 jrohit072@gmail.com
-github.com/syntaxhacker
-linkedin.com/in/rohitjogi
+https://github.com/syntaxhacker
+https://linkedin.com/in/rohitjogi
+https://www.rjis.online
 ```
+
+## Employment status (CRITICAL — do not hallucinate)
+- Status: Open to work since May 2026 (left Imaginnovate/FleetEnable as Technical Lead UI Feb 2024–May 2026; today Aug 2026)
+- Rule: NEVER write "Current Company: Imaginnovate" — always "Last Company: Imaginnovate (FleetEnable Product); Currently open to work, immediate joiner"
+- DOB: 31/07/1998 (28 yrs as of 21 Aug 2026)
+- CTC: Current 18 LPA = Fixed ₹16,98,990 + Variable ₹48,000 + PF ₹21,600, ESOPs None; Expected 24 LPA (not negotiable); Notice Immediate; Offer in Hand No
 
 ## Resume path
 - me_2025/public/rohit_jogi_resume.pdf
@@ -17,3 +24,7 @@ linkedin.com/in/rohitjogi
 - ~/.config/opencode/.env (gitignored, chmod 600)
   - Keys: GMAIL_EMAIL, GMAIL_APP_PASSWORD
   - Generate app password: https://myaccount.google.com/apppasswords (requires 2-Step Verification ON)
+
+## Draft style preference (2026-08-25)
+- Keep it simple — short & concise drafts (user: "from next time keep it simple")
+- Rule: 3-5 bullets max, no long paragraphs, straight to skills + CTC/notice, avoid over-explaining

@@ -11,12 +11,14 @@ description: Complete professional profile for Rohit Jogi — Tech Lead, Full St
 - **Email**: jrohit072@gmail.com
 - **Phone**: +91 8179948668
 - **Location**: Visakhapatnam, Andhra Pradesh, India
+- **DOB**: 31/07/1998 (28 yrs as of 21 Aug 2026)
 - **Site**: https://www.rjis.online/
 - **Resume PDF**: https://www.rjis.online/rohit_jogi_resume.pdf
 - **GitHub**: https://github.com/syntaxhacker
 - **LinkedIn**: https://www.linkedin.com/in/rohitjogi/
 - **Stack Overflow**: https://stackoverflow.com/users/10004499/syntax-hacker
 - **HackerRank**: https://www.hackerrank.com/profile/SyntaxHacker
+- **Employment Status**: Open to work — left Imaginnovate (FleetEnable) in May 2026; last role Technical Lead UI; available immediate joiner (Aug 2026)
 
 ## Summary
 
@@ -124,9 +126,20 @@ Chrome extension for email tracking (Redis, Python) and full-stack supply chain 
 
 ## Job Preferences
 
-- **Current CTC**: 18 LPA
-- **Expected CTC**: 25 LPA
-- **Notice Period**: Immediate
+- **Current/Last CTC**: 18 LPA (Fixed ₹16,98,990 + Variable ₹48,000 + Employer PF ₹21,600, ESOPs None)
+- **Expected CTC**: 24 LPA (not negotiable)
+- **Notice Period**: Immediate — available within 1 week (left Imaginnovate May 2026, open to work Aug 2026)
+- **Location**: Visakhapatnam, open to Hyderabad / Pune / Bangalore / Delhi / Chennai / Remote India; Gujarat (Ahmedabad) — remote only (not open to hybrid or on-site)
+- **Shift**: Day shift only — not open to night shifts / UK shift (2-11pm); available only before 7pm
+- **Offer in Hand**: No
+- **Reason for Change**: Seeking product-based growth with modern stack (Python/FastAPI + React) and larger ownership
+
+## Agent Rules — Employment Status (CRITICAL)
+
+- **Never say "Current Company: Imaginnovate"** — you left in May 2026. Always use: **"Last Company: Imaginnovate (FleetEnable Product) — Technical Lead UI, Feb 2024–May 2026; Currently open to work, immediate joiner"**
+- **Never claim skills not in resume**: e.g., do NOT claim NestJS, Terraform prod, etc. — say "quick to ramp" if not in stack. Do NOT hallucinate CTC or DOB — use fixed values above.
+- **Outreach tone for engineers vs HR**: HR = formal with CTC/notice/location; Engineer referral = simple peer-to-peer (3-4 lines, no CTC unless asked)
+- **Email formatting**: Always use **bold** (`<b>` in HTML) for name, role titles, key skills (React/TypeScript/MERN/FastAPI/RAG), achievements (-70% bundle, 50+ features), and CTC labels
 
 ## Personal Attributes
 
