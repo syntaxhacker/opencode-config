@@ -28,3 +28,9 @@ https://www.rjis.online
 ## Draft style preference (2026-08-25)
 - Keep it simple — short & concise drafts (user: "from next time keep it simple")
 - Rule: 3-5 bullets max, no long paragraphs, straight to skills + CTC/notice, avoid over-explaining
+
+## Strict truth source (2026-08-31 FIX — never hallucinate)
+- Experience: 5+ years Full Stack / Tech Lead per rohit-jogi/SKILL.md:25 (FleetEnable 2018-2026, Tech Lead UI Feb 2024–May 2026)
+- NEVER use 4+ or 6+ as experience — 4+ is the posting's requirement, not yours; 5+ is yours
+- Stack: ONLY from rohit-jogi/SKILL.md:30-50 — React & Redux, Node.js & Python, Dash/Plotly, Airflow, Vite/SWC, RTK Query, etc. NEVER add Java/Spring, Terraform, NestJS unless in resume
+- Workflow: ALWAYS brand-voice → rohit-jogi → draft (3-5 bullets) → show MAIL SURFACE/DRAFT/STATUS:drafted → await explicit user "send" → SMTP → IMAP "[Gmail]/Sent Mail" proof. Never auto-SMTP on "send mail ..." text alone

@@ -1,6 +1,6 @@
 ---
 name: github-ops
-description: GitHub repository operations, automation, and management. Issue triage, PR management, CI/CD operations, release management, and security monitoring using the gh CLI. Use when the user wants to manage GitHub issues, PRs, CI status, releases, contributors, stale items, or any GitHub operational task beyond simple git commands.
+description: GitHub repository operations, automation, and management. Issue triage, PR management, CI/CD operations, release management, security monitoring, and Codespaces quota/usage checks using the gh CLI. Use when the user wants to manage GitHub issues, PRs, CI status, releases, contributors, stale items, check Codespaces free-tier consumption, or any GitHub operational task beyond simple git commands.
 origin: ECC
 ---
 
@@ -133,6 +133,76 @@ gh pr list --label "dependencies" --json number,title
 - Review and auto-merge safe dependency bumps
 - Flag any critical/high severity alerts immediately
 - Check for new Dependabot alerts weekly at minimum
+
+## Codespaces Quota
+
+Codespaces usage is metered **per user account, not per repository**. A fork does not create a second allowance. GitHub's public API exposes *usage*, never *remaining quota* — it must be derived.
+
+### Included allowances (personal accounts)
+
+| Plan | Compute | Storage |
+|---|---|---|
+| GitHub Free | 120 core-hours / month | 15 GB-months |
+| GitHub Pro | 180 core-hours / month | 20 GB-months |
+
+Core-hours, not wall-clock hours: a 4-core machine burns **4 core-hours per hour it runs**. A 4-core box left on 24/7 empties a Free month in 30 hours.
+
+### Check usage
+
+```bash
+# confirmed plan + login (quota differs by plan)
+gh api /user --jq '{login, plan: .plan.name}'
+
+# codespaces usage lines for the billing month
+gh api "/users/$(gh api /user --jq .login)/settings/billing/usage?year=$(date +%Y)&month=$(date +%-m)" \
+  --jq '[.usageItems[] | select(.product == "codespaces")]'
+```
+
+Aggregate into quota units:
+
+```bash
+gh api "/users/$(gh api /user --jq .login)/settings/billing/usage?year=$YEAR&month=$MONTH" > /tmp/usage.json
+python3 - <<'PY'
+import json
+items = [i for i in json.load(open('/tmp/usage.json'))['usageItems'] if i['product'] == 'codespaces']
+cores = 4  # set to the machine size in use
+core_hours = sum(i['quantity'] for i in items if 'compute' in i['sku']) * cores
+gb_months  = sum(i['quantity'] for i in items if 'storage' in i['sku'])
+print(f"core-hours {core_hours:.2f} / 120  ({core_hours/120*100:.1f}%)")
+print(f"storage    {gb_months:.4f} / 15 GB-months")
+print(f"remaining  {120-core_hours:.2f} core-hours = {(120-core_hours)/cores:.1f} h at {cores} cores")
+for i in items:
+    print(i['date'], i['sku'], i['quantity'], i['unitType'])
+PY
+```
+
+### Rules of interpretation
+
+- `Codespaces compute N-core` quantity is **machine-hours** — multiply by N for core-hours.
+- `netAmount` of `0` only proves the charge was covered (included allowance or discount). It is **not** evidence of remaining quota.
+- Cache/usage lines are per billing day, keyed `00:00:00Z`; the current day is partial.
+- Authoritative numbers with any account-specific bonus allowance: <https://github.com/settings/billing> (Codespaces section).
+
+### Useful lifecycle commands
+
+```bash
+gh codespace list
+gh codespace stop -c <name>      # stops the meter; storage still accrues
+gh codespace delete -c <name>    # also frees storage
+```
+
+### Multiple accounts
+
+Quota is per account, so a second personal account technically starts with its own 120 core-hours. **But GitHub's ToS §B.3 permits only one free Account per person** ("One person or legal entity may maintain no more than one free Account"), so spinning up a second free account to extend Codespaces quota is a ToS violation carrying suspension risk. Do not recommend it.
+
+Legitimate ways to get more compute:
+
+- Upgrade to Pro (+60 core-hours, +5 GB-months).
+- Use **2-core** machines — same 120 core-hours buys 60 wall-clock hours instead of 30.
+- Set the idle timeout to 30 min and stop codespaces explicitly (`gh codespace stop`); prebuilds and abandoned codespaces silently burn quota.
+- Delete unused codespaces to reclaim storage.
+- In an organization, each member's personal included quota can fund their own codespaces (org billing applies when the org has a payment method on file).
+- Pay for metered usage beyond the included amount.
 
 ## Quality Gate
 

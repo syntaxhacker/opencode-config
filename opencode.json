@@ -1,106 +1,35 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugin": [
-    "@warp-dot-dev/opencode-warp",
-    "ecc-universal"
-  ],
-  "formatter": false,
-  "provider": {
-    "mimo": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "MiMo Token Plan",
-      "env": [
-        "MIMO_API_KEY"
-      ],
-      "options": {
-        "baseURL": "https://token-plan-sgp.xiaomimimo.com/v1"
+  "model": "commandcode/deepseek-v4.1",
+  "small_model": "commandcode/deepseek-v4.1",
+  "default_agent": "build",
+  "providers": {
+    "commandcode": {
+      "name": "Command Code",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.commandcode.ai/provider/v1",
+        "apiKey": "{file:~/.secrets/commandcode.key}"
       },
       "models": {
-        "mimo-v2.5-pro": {
-          "name": "mimo-v2.5-pro",
-          "limit": {
-            "context": 1048576,
-            "output": 131072
-          },
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          }
+        "deepseek-v4.1": {
+          "modelID": "deepseek/deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash (latest)"
         },
-        "mimo-v2.5": {
-          "name": "mimo-v2.5",
-          "limit": {
-            "context": 1048576,
-            "output": 131072
-          },
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
+        "inkling-2-small-free": {
+          "modelID": "thinkingmachines/inkling-2-small:free",
+          "name": "Inkling 2 Small (free)"
+        },
+        "glyph-cluster-free": {
+          "modelID": "stealth/glyph-cluster:free",
+          "name": "Glyph Cluster (free)"
         }
-      }
-    },
-    "nvidia": {
-      "npm": "@ai-sdk/openai-compatible",
-      "options": {
-        "baseURL": "https://integrate.api.nvidia.com/v1"
-      },
-      "models": {
-        "minimaxai/minimax-m2.5": {}
-      }
-    }
-  },
-  "mcp": {
-    "figma": {
-      "type": "local",
-      "command": "npx",
-      "enabled": false,
-      "args": [
-        "-y",
-        "figma-developer-mcp",
-        "--figma-api-key",
-        "your-figma-api-key"
-      ]
-    },
-    "chrome-devtools": {
-      "type": "local",
-      "command": [
-        "/home/mysyntax/.nvm/versions/node/v22.23.2/bin/npx",
-        "-y",
-        "chrome-devtools-mcp@latest",
-        "--autoConnect",
-        "--user-data-dir",
-        "/home/mysyntax/.config/google-chrome"
-      ],
-      "enabled": true,
-      "timeout": 10000
-    },
-    "sonarqube": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "sonarqube-mcp-server@latest"
-      ],
-      "enabled": false,
-      "timeout": 10000,
-      "environment": {
-        "SONARQUBE_URL": "https://sonarqube.fleetenable.com",
-        "SONARQUBE_TOKEN": "your-sonarqube-token"
       }
     }
   },
   "instructions": [
     "AGENTS.md",
+    "CONTRIBUTING.md",
     "instructions/INSTRUCTIONS.md",
     "skills/tdd-workflow/SKILL.md",
     "skills/security-review/SKILL.md",
@@ -116,13 +45,14 @@
   ],
   "skills": {
     "paths": [
-      "./skills"
+      "../skills"
     ]
   },
   "agent": {
     "build": {
       "description": "Primary coding agent for development work",
       "mode": "primary",
+      "model": "commandcode/deepseek-v4.1",
       "tools": {
         "write": true,
         "edit": true,
@@ -403,72 +333,6 @@
         "edit": true,
         "bash": true
       }
-    },
-    "typescript-reviewer": {
-      "description": "Expert TypeScript code reviewer specializing in type safety, modern patterns, and best practices.",
-      "mode": "subagent",
-      "prompt": "{file:prompts/agents/typescript-reviewer.txt}",
-      "tools": {
-        "read": true,
-        "bash": true,
-        "write": false,
-        "edit": false
-      }
-    },
-    "pytorch-build-resolver": {
-      "description": "PyTorch runtime, CUDA, and training error resolution specialist. Fixes deep learning build/training failures.",
-      "mode": "subagent",
-      "prompt": "{file:prompts/agents/pytorch-build-resolver.txt}",
-      "tools": {
-        "read": true,
-        "write": true,
-        "edit": true,
-        "bash": true
-      }
-    },
-    "mle-reviewer": {
-      "description": "Production ML pipeline review specialist for model evals, serving, monitoring, and rollback strategies.",
-      "mode": "subagent",
-      "prompt": "{file:prompts/agents/mle-reviewer.txt}",
-      "tools": {
-        "read": true,
-        "bash": true,
-        "write": false,
-        "edit": false
-      }
-    },
-    "django-reviewer": {
-      "description": "Django code review specialist for Django apps, DRF APIs, ORM queries, and migrations.",
-      "mode": "subagent",
-      "prompt": "{file:prompts/agents/django-reviewer.txt}",
-      "tools": {
-        "read": true,
-        "bash": true,
-        "write": false,
-        "edit": false
-      }
-    },
-    "django-build-resolver": {
-      "description": "Django build, migration, and setup error resolution specialist. Fixes Django startup, dependency, migration, and collectstatic failures.",
-      "mode": "subagent",
-      "prompt": "{file:prompts/agents/django-build-resolver.txt}",
-      "tools": {
-        "read": true,
-        "write": true,
-        "edit": true,
-        "bash": true
-      }
-    },
-    "fsharp-reviewer": {
-      "description": "F# functional code review specialist for idiomatic F#, discriminated unions, computation expressions, and type safety.",
-      "mode": "subagent",
-      "prompt": "{file:prompts/agents/fsharp-reviewer.txt}",
-      "tools": {
-        "read": true,
-        "bash": true,
-        "write": false,
-        "edit": false
-      }
     }
   },
   "command": {
@@ -603,63 +467,29 @@
     "projects": {
       "description": "List known projects and instinct stats",
       "template": "{file:commands/projects.md}\n\n$ARGUMENTS"
-    },
-    "rust-build": {
-      "description": "Fix Rust build errors",
-      "template": "{file:commands/rust-build.md}\n\n$ARGUMENTS",
-      "agent": "rust-build-resolver",
-      "subtask": true
-    },
-    "rust-review": {
-      "description": "Rust code review",
-      "template": "{file:commands/rust-review.md}\n\n$ARGUMENTS",
-      "agent": "rust-reviewer",
-      "subtask": true
-    },
-    "rust-test": {
-      "description": "Rust TDD workflow",
-      "template": "{file:commands/rust-test.md}\n\n$ARGUMENTS",
-      "agent": "tdd-guide",
-      "subtask": true
-    },
-    "security-scan": {
-      "description": "Run AgentShield security scan",
-      "template": "{file:commands/security-scan.md}\n\n$ARGUMENTS",
-      "agent": "security-reviewer",
-      "subtask": true
-    },
-    "harness-audit": {
-      "description": "Audit harness reliability, eval readiness, and risk posture",
-      "template": "{file:commands/harness-audit.md}\n\n$ARGUMENTS",
-      "agent": "harness-optimizer",
-      "subtask": true
-    },
-    "loop-start": {
-      "description": "Start controlled agentic loop execution pattern",
-      "template": "{file:commands/loop-start.md}\n\n$ARGUMENTS",
-      "agent": "loop-operator",
-      "subtask": true
-    },
-    "loop-status": {
-      "description": "Inspect active loop status and checkpoints",
-      "template": "{file:commands/loop-status.md}\n\n$ARGUMENTS",
-      "agent": "loop-operator",
-      "subtask": true
-    },
-    "quality-gate": {
-      "description": "Run quality gate checks for paths or entire repo",
-      "template": "{file:commands/quality-gate.md}\n\n$ARGUMENTS",
-      "agent": "tdd-guide",
-      "subtask": true
-    },
-    "model-route": {
-      "description": "Route tasks to models by complexity and budget",
-      "template": "{file:commands/model-route.md}\n\n$ARGUMENTS",
-      "agent": "planner",
-      "subtask": true
+    }
+  },
+  "mcp": {
+    "servers": {
+      "chrome-devtools": {
+        "type": "local",
+        "command": [
+          "/home/mysyntax/.nvm/versions/node/v22.23.2/bin/npx",
+          "-y",
+          "chrome-devtools-mcp@latest",
+          "--autoConnect",
+          "--user-data-dir",
+          "/home/mysyntax/.config/google-chrome"
+        ]
+      },
+      "monid": {
+        "type": "remote",
+        "url": "https://mcp.monid.ai/v1"
+      }
     }
   },
   "permission": {
-    "mcp_*": "ask"
+    "mcp_*": "ask",
+    "bash": "allow"
   }
 }

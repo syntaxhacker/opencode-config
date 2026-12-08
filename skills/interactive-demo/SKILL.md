@@ -1,11 +1,11 @@
 ---
 name: interactive-demo
-description: Generate clean, interactive Vite + React + Bun demos that teach a library, API, or concept. Use when asked to create a demo, build an interactive example, or explain something with examples.
+description: Generate clean, interactive Vite + React + Bun demos and art-directed product/game sites that teach a concept or tell a product story. Use when asked to create a demo, build an interactive example, explain something with examples, or build a beautiful non-AI-slop website.
 ---
 
 # Skill: interactive-demo
 
-Generate clean, interactive Vite + React + Bun demos that teach a library, API, or concept. Each concept gets its own section with a live working example — no slop, no filler.
+Generate clean, interactive Vite + React + Bun demos and art-directed product/game sites. Each concept gets its own section with a live working example — no slop, no filler, no template taste.
 
 ## When to Use
 
@@ -13,6 +13,23 @@ Generate clean, interactive Vite + React + Bun demos that teach a library, API, 
 - "Build an interactive example of [X]"
 - "Explain how [framework] works with a demo"
 - "Teach [topic] with interactive examples"
+- "Build a beautiful site / game / product experience"
+- "Make it feel premium, not AI-generated"
+- "No AI slop colors / no template look"
+
+## Two Modes — Pick Before You Code
+
+| | **Mode A — Concept demo** | **Mode B — Art-directed product/game** |
+|---|---|---|
+| Goal | Teach one library/API/concept | Tell a product story; game; campaign; interactive reference |
+| Scope | Single page, one `App.tsx`, split demo/code panels | Multi-page app, feature folders, real content |
+| Visuals | Documentation-like, dark/light toggle | One art direction, dark-only allowed, custom type/illustration |
+| Content | 5–8 sections, live demos + snippets | Data-driven chapters/levels, quizzes, progress, reference |
+| Complexity | Low | High; plan first, build in slices |
+| Default for | “Explain X” | “Build the best site ever / no AI slop / game” |
+
+**Mode A** keeps the rest of this document (Steps 1–6, split-panel demos, code snippets).
+**Mode B** uses the **PREMIUM playbook** below. Do not force a product/game site into the single-file docs-demo shape.
 
 ## Workflow
 
@@ -58,13 +75,15 @@ bun add prismjs @types/prismjs
 
 ### Step 4: Write the Code
 
-#### Design Principles
+#### Design Principles — Mode A (Concept Demo)
 
-- **Dark theme default.** Dark background, clean typography. Always include a light mode toggle.
+These are for the single-page “teach a library” demo. For an art-directed product/game, use Part II instead.
+
+- **Dark theme default.** Dark background, clean typography. Include a light mode toggle.
 - **Split-panel layout.** Each section uses a two-column layout: live demo on the left, relevant code snippet on the right. Use the `Section` component (see below).
 - **One concept per section.** Each section is self-contained.
 - **Every section has a live demo.** Not just text — something the user can interact with.
-- **Minimal UI.** No hero images, no animations, no gradients. Content-first.
+- **Minimal UI.** No hero images, no decorative animations, no gradients. Content-first.
 - **No comments in code.** The surrounding text IS the documentation.
 - **No emoji in UI.** Only in console output if requested.
 
@@ -441,19 +460,290 @@ Return:
 - A brief summary of sections covered
 - Any notable interactive features
 
+## Part II — Art-Directed Product/Game Sites (PREMIUM Playbook)
+
+Use this when the request is not “explain this API” but “build something beautiful”, “make it the best site ever”, “no AI slop”, “a game”, or a multi-page product experience.
+
+### 0. The rule
+
+**Plan before pixels. Do not start app code until design lock + content outline + engine/game brief exist.**
+
+The order that worked:
+
+```
+product decisions → docs → design lock → content briefs → engine briefs → free-agent content
+→ vertical slice → full build → screenshots → accessibility/performance → commit
+```
+
+### 1. Lock product decisions first
+
+Write a small table before designing:
+
+| Decision | Example |
+|---|---|
+| Name | PREMIUM |
+| Audience | Beginner → intermediate + light advanced |
+| Scope | 24 chapters, 5 acts |
+| Market context | India first |
+| Tone | Dry desk comedy; serious math |
+| Platform | Independent app, fresh repo |
+| Theme | Dark only — Midnight Ledger |
+
+If the user says **independent app**, do not read or reuse the existing app. Create a fresh folder outside it, `git init`, and build from zero.
+
+### 2. Write the planning docs before the UI
+
+Create and maintain:
+
+- `README.md` — promise, run commands, routes, status
+- `docs/TODO.md` — living checklist; update after every session
+- `docs/DESIGN.md` — palette, type, layout, wireframes, components, motion, no-slop audit
+- `docs/CURRICULUM.md` or `docs/CONTENT.md` — chapters/levels/sections and what each teaches
+- `docs/TECH.md` — stack, data model, engine, tests, deploy
+- `docs/briefs/` — self-contained briefs for content/engine agents
+- `docs/reviews/` — accuracy and design review notes
+
+**Do not** let the TODO become fiction. Tick items only when build/lint/test/screenshot pass.
+
+### 3. Design lock — one art direction, not a template
+
+Decide these before writing components:
+
+1. **Name + one-line rule.** Example: “Midnight Ledger — an editorial trading desk after hours. Data is the hero; the accent is earned.”
+2. **Palette with semantic jobs.** One primary accent, one alarm, one warning, one info. No rainbow.
+3. **Type pairing.** Display + body + data mono. Example: Fraunces + Inter + IBM Plex Mono.
+4. **Layout grid.** 12 columns, 1240px max, 24px gutters, 1px borders, radii 8/12/16.
+5. **Five wireframes.** Landing, map/index, detail/lesson, game/dashboard, reference.
+6. **Component inventory.** Buttons, inputs, panels, tables, chips, progress, modal, toast, empty/loading/error.
+7. **Motion rules.** 120/180/240ms; purposeful; `prefers-reduced-motion`.
+8. **No-AI-slop audit.** See §9.
+
+**Proven palette — “Midnight Ledger”:**
+
+| Token | Hex | Role |
+|---|---|---|
+| `--ink` | `#070A0D` | page background |
+| `--surface` | `#0D1319` | panels |
+| `--surface-2` | `#141D25` | raised panel |
+| `--line` | `#22323F` | 1px borders |
+| `--text` | `#EAF2F8` | primary text |
+| `--text-muted` | `#91A3B3` | secondary text |
+| `--mint` | `#59E3B1` | primary accent, profit |
+| `--coral` | `#FF6B6B` | loss, risk, danger |
+| `--amber` | `#F4C95D` | time, premium, warning |
+| `--sky` | `#6FA8FF` | selection, info |
+
+**Layout patterns that worked:**
+
+- Asymmetric landing: 5/7 split, interactive payoff canvas on the right — not a centered gradient hero.
+- Chapter: 5/7 split, lesson left, lab right, quiz under lesson; mobile order = lesson → lab → quiz.
+- Game: HUD top, ticket left, risk panel right, chart center.
+- Reference: 3-column nav / prose / on-this-page.
+- One border per section; no nested bordered cards; no glass.
+
+**Type scale:** display 56–72, H1 44, H2 32, H3 24, body 16/1.65, micro 12, data 13 mono. Tabular numbers always.
+
+### 4. Content as data, not hardcoded pages
+
+For a 24-chapter game, hardcoding each page is dead code by chapter 6. Use a typed data file:
+
+```ts
+type Chapter = {
+  id: string; act: number; title: string; kicker: string;
+  subtitle: string; minutes: number; hook: string;
+  objectives: string[]; beats: { title: string; body: string }[];
+  oneRule: string; deskNote: string;
+  lab: LabConfig;
+  quiz: QuizQuestion[];
+};
+```
+
+```ts
+type LabConfig =
+  | { kind: 'contract' }
+  | { kind: 'payoff'; type: 'call' | 'put'; side: 'buy' | 'sell'; strike: number; premium: number }
+  | { kind: 'greeks'; focus: 'theta' | 'vega' | 'delta' | 'gamma' | 'all' | 'pricing' }
+  | { kind: 'strategy'; preset: StrategyPreset }
+  | { kind: 'risk'; mode: 'sizing' | 'margin' | 'portfolio' }
+  | { kind: 'expiry' } | { kind: 'assignment' } | { kind: 'execution' } | { kind: 'cost' }
+  | { kind: 'riskdesk' };
+```
+
+Then the page shell is generic: header → lesson → `LabRenderer` → quiz → progress. The content changes, the shell does not.
+
+### 5. Use free agents for content, not for taste
+
+Free models are good at **structured content JSON** and outlines. They are not the art director and should not own final layout, palette, or integration.
+
+Working IDs (opencode):
+
+```text
+opencode/deepseek-v4.1-flash-free
+opencode/nemotron-3.5-super-vl-free
+opencode/pulse-alpha-free
+```
+
+Rules:
+
+1. Split content into independent files (`chapters-act1-2.json`, `chapters-act3-5.json`, `field-guide.json`).
+2. Give each agent a **strict schema**, exact file path, hard rules (no git, no existing app, no other files).
+3. Use `background: true`; do not poll.
+4. Validate output before integration:
+   ```bash
+   python3 -c "import json; d=json.load(open('src/content/chapters.json')); print(len(d))"
+   ```
+5. Review arithmetic, labels, and tone yourself. Agents will produce plausible errors.
+6. If a free model fails, returns malformed JSON, or is quota-blocked, do the work yourself — do not block the build.
+
+### 6. Build architecture for a real experience
+
+Stack that worked:
+
+- Vite + React + TypeScript
+- Tailwind CSS v4 + CSS custom properties (`@theme`)
+- Zustand + local persistence
+- React Router
+- Custom SVG for payoff/strategy charts; no chart library needed for the hero
+- Pure TS engine (`lib/`) for pricing, payoff, RNG, risk, scoring
+- Vitest + Testing Library
+- Independent repo, small commits
+
+Suggested tree:
+
+```
+src/
+  app/            # routes, shell
+  design/         # tokens
+  content/        # chapters, field guide, types
+  lib/            # blackScholes, strategy, rng, options
+  components/     # labs, charts, UI
+  pages/          # Landing, Learn, Chapter, Play, Guide
+  state/          # zustand
+```
+
+Route map that worked:
+
+```
+/                 landing
+/learn            chapter map
+/learn/:id        chapter + lab + quiz
+/play             game hub
+/play/risk-desk   20-day campaign
+/play/expiry-arena
+/play/sandbox
+/play/daily
+/guide            searchable field guide
+```
+
+### 7. Build a vertical slice first
+
+Before 24 chapters:
+
+1. Landing with the real hero interaction
+2. One chapter shell + one lab + one quiz
+3. Progress persistence
+4. Mobile layout
+5. Build/lint/test/screenshot
+
+Only then expand. The vertical slice catches the design language and shell problems while they are cheap to fix.
+
+### 8. Verification is part of the design
+
+A screenshot is part of done. Run:
+
+```bash
+bun run build
+bun run lint
+bun run test
+```
+
+Then:
+
+- Lighthouse on landing + reference page: Accessibility / Best Practices / SEO ≥ 90 (aim 100).
+- Desktop screenshot at 1440px.
+- Mobile screenshot at 390px.
+- Route smoke test: `/`, `/learn`, `/learn/24`, `/play`, `/play/risk-desk`, `/guide`.
+- No console errors.
+- Check contrast after dark palette: `#5E7182` on `#0D1319` fails; `#7F93A4` passes.
+- Check that base `a { color: inherit }` is inside `@layer base`, or it will override Tailwind `text-*` utilities.
+- Check `aria-label` does not hide visible wordmark text from accessible name.
+
+### 9. No-AI-slop audit
+
+**Banned:**
+- Purple → pink gradients
+- Glassmorphism
+- Generic 3D blobs / stock AI people / stock “finance” photos
+- Emoji as primary icons
+- Centered hero with gradient text
+- “Unlock the power of…” copy
+- Fake urgency, fake testimonials, fake counters
+- Rainbow chart palette
+- 24px radius on everything
+- Autoplay carousels
+- Dark patterns / casino flashing
+
+**Required:**
+- One accent with a semantic job
+- Custom type pairing (display + body + data mono)
+- Custom line illustration or data visualization
+- 1px borders, 8pt spacing, editorial hierarchy
+- Real content with specific nouns, not lorem ipsum
+- Meaningful motion only
+- Accessible by default: contrast, focus, keyboard, reduced motion, color-blind-safe labels
+- A footer/disclaimer when the subject involves money, health, or risk
+
+### 10. Launch checks (do not skip)
+
+- Re-verify current rates/rules (STT, margin, lot sizes, settlement, tax) against primary sources.
+- Legal review for certificates, claims, disclaimers.
+- Playwright critical flows + axe.
+- Privacy-friendly analytics.
+- Deploy + domain + OG images.
+- Keep a “known limitations” section in the README/TODO.
+
+### 11. What made PREMIUM feel non-AI
+
+- A real art direction (“Midnight Ledger”), not a component-library default.
+- One accent used with meaning; coral only for risk/loss.
+- Editorial typography and generous spacing; numbers in mono.
+- Custom payoff charts and contract builder, not stock illustrations.
+- Content depth: 24 chapters, 72 quiz questions, 60 glossary terms, 20 strategies.
+- Humor in the copy, seriousness in the math.
+- Defined-risk game mechanics, not a fake “win big” loop.
+- Verification screenshots and Lighthouse, not vibes.
+
 ## Anti-Patterns to Avoid
+
+**Universal**
 
 - **Don't add comments to code.** The prose around it explains everything.
 - **Don't use emoji in the UI.** Keep it clean and professional.
-- **Don't hardcode only one theme.** Always support both dark and light mode with a toggle.
-- **Don't add gratuitous animations.** Only animate when it teaches something (e.g., event loop phases, stack push/pop, execution order). Avoid decorative animations.
-- **Don't create multiple files** unless the component count warrants it.
+- **Don't add gratuitous animations.** Only animate when it teaches something or supports the art direction. Avoid decorative noise.
 - **Don't explain what you're going to do.** Just build it.
-- **Don't add a footer with links** unless the user asks.
 - **Don't copy marketing language** from the library's README. Explain in your own words.
 - **Don't guess APIs.** Always verify against real source code or docs.
 - **Don't use `<` or `>` in JSX text.** Escape them as `{'<'}` and `{'>'}` to avoid parse errors.
 - **Don't use bare numbers in JSX inline styles.** Always include units as strings: `padding: '8px'`, not `padding: 8`. Vite's OXC parser will reject bare numbers.
+
+**Mode A only — concept demo**
+
+- **Don't hardcode only one theme.** Support dark + light with a toggle.
+- **Don't create multiple files** unless the component count warrants it.
+- **Don't add a footer with links** unless the user asks.
+
+**Mode B only — art-directed product/game**
+
+- **Don't use a component-library default as the design.** Art-direction is the product.
+- **Don't ship a centered gradient hero with generic copy.**
+- **Don't use more than one primary accent** or a rainbow chart palette.
+- **Don't use glassmorphism, stock AI art, or fake 3D blobs.**
+- **Don't start coding before design lock + content outline.**
+- **Don't let free agents own final layout, palette, or integration.** They write content; you own taste.
+- **Don't ship without screenshots at 1440px and 390px.**
+- **Don't claim “done” before build, lint, tests, Lighthouse, and route smoke test.**
+
+**Dark-only is allowed in Mode B** when the art direction calls for it. Contrast, focus, and accessibility are still mandatory. Do not add a light toggle just to satisfy a rule.
 
 ## Multi-Topic Tabs
 
@@ -483,6 +773,25 @@ Each tab should have 3-5 sections with its own intro paragraph. Tabs are prefera
 - [ ] Works in the browser without errors
 - [ ] All interactive elements are wired up
 - [ ] Text reads like a tutorial, not a README
+
+### Mode B quality checklist — art-directed product/game
+
+- [ ] Product decisions locked before code
+- [ ] Design doc: palette with semantic jobs, type pairing, grid, wireframes, components, motion
+- [ ] One art direction; no component-library default look
+- [ ] Content is data-driven, not 24 hardcoded pages
+- [ ] Every chapter/level has a lab or meaningful interaction
+- [ ] Mobile layout checked at 390px
+- [ ] Desktop layout checked at 1440px
+- [ ] Build + lint + unit tests green
+- [ ] Lighthouse Accessibility / Best Practices / SEO ≥ 90
+- [ ] Route smoke test on all major routes
+- [ ] No console errors
+- [ ] Contrast checked on dark palette
+- [ ] No AI-slop audit items present
+- [ ] Current rates/rules/legal items listed as launch checks, not silently assumed
+- [ ] README has run commands, routes, and known limitations
+- [ ] `docs/TODO.md` reflects reality
 
 ## Example Output Structure
 

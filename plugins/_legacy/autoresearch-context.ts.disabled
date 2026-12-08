@@ -1,0 +1,60 @@
+// @ts-nocheck
+/**
+ * Autoresearch context injection — OpenCode V2 plugin.
+ *
+ * Migrated from the V1 (non-standard) shape
+ *   { name, description, events: { "tui.prompt.append": (ctx) => ctx.append(...) } }
+ * to the V2 contract:
+ *   export default { id, setup(ctx) }
+ *
+ * The Injection now runs on the V2 prompt-admission hook, so the text is
+ * prepended to the user prompt before it is admitted.
+ */
+
+import * as fs from "fs"
+import * as path from "path"
+
+const CONTEXT_INJECTION = `
+## Autoresearch Mode (ACTIVE)
+
+You are in autoresearch mode.
+
+### Loop Rules
+- **LOOP FOREVER** - Never ask "should I continue?"
+- **Primary metric is king** - Improved → keep, worse/equal → discard
+- Run experiments, log results, keep winners, discard losers
+- NEVER STOP until interrupted
+
+### Experiment Instructions
+- Read autoresearch.md, autoresearch.jsonl, experiments/worklog.md for context
+- If autoresearch.ideas.md exists, use it for inspiration
+- User messages during experiments are steers — finish current experiment, then incorporate the idea in the next experiment
+`
+
+const SENTINEL_FILE = ".autoresearch-off"
+
+function exists(filePath: string): boolean {
+  try {
+    return fs.existsSync(filePath)
+  } catch {
+    return false
+  }
+}
+
+export default {
+  id: "autoresearch-context",
+  async setup(ctx: any) {
+    const directory: string = ctx?.location?.directory ?? process.cwd()
+
+    await ctx.session.hook("prompt", (event: any) => {
+      // Disabled via sentinel file
+      if (exists(path.join(directory, SENTINEL_FILE))) return
+
+      // Only active when an autoresearch command file exists
+      if (!exists(path.join(directory, "autoresearch.md"))) return
+
+      const current = event?.prompt?.text ?? ""
+      event.prompt.text = `${CONTEXT_INJECTION}\n${current}`
+    })
+  },
+}

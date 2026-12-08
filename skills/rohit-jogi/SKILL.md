@@ -129,7 +129,7 @@ Chrome extension for email tracking (Redis, Python) and full-stack supply chain 
 - **Current/Last CTC**: 18 LPA (Fixed ₹16,98,990 + Variable ₹48,000 + Employer PF ₹21,600, ESOPs None)
 - **Expected CTC**: 24 LPA (not negotiable)
 - **Notice Period**: Immediate — available within 1 week (left Imaginnovate May 2026, open to work Aug 2026)
-- **Location**: Visakhapatnam, open to Hyderabad / Pune / Bangalore / Delhi / Chennai / Remote India; Gujarat (Ahmedabad) — remote only (not open to hybrid or on-site)
+- **Location**: Visakhapatnam, open to Hyderabad / Pune / Bangalore / Delhi / Chennai / Kochi / Remote India; Gujarat (Ahmedabad) — remote only (not open to hybrid or on-site)
 - **Shift**: Day shift only — not open to night shifts / UK shift (2-11pm); available only before 7pm
 - **Offer in Hand**: No
 - **Reason for Change**: Seeking product-based growth with modern stack (Python/FastAPI + React) and larger ownership
